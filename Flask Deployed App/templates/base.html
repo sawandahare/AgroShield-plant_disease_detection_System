@@ -27,6 +27,7 @@
             background-position: center;
             background-repeat: no-repeat;
             background-size: cover;
+            background-attachment: fixed;
         }
 
         .file-upload input[type='file'] {
@@ -34,10 +35,14 @@
         }
 
         body {
-            background-color: #4ECC5A;
-            /* background: -webkit-linear-gradient(to right, #66a776, #043610);
-            background: linear-gradient(to right, #5d9c6a, #059b0d); */
+            background-color: #0eaa30  #1881a1;
+            /* background: -webkit-linear-gradient(to right, #66a776, #043610);*/
+            background: url("https://static.vecteezy.com/system/resources/previews/001/988/909/non_2x/seamless-watercolor-fresh-green-background-with-text-space-illustration-environmentally-conscious-image-with-plants-and-sunlight-horizontally-repeatable-free-vector.jpg"),
+              linear-gradient(to right, #5d9c6a, #059b0d);
             height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0
         }
 
         .rounded-lg {
@@ -126,17 +131,102 @@
             color: #aaa;
             margin-bottom: 0;
         }
+
+        .nav-link {
+    padding: 7px 25px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: black;
+    position: relative;
+    border: none; /* Removed border */
+    background: none; /* Ensures no background change */
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background-color: #28a745;
+    transform: scaleX(0);
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-link:hover,
+.nav-link.active { /* Keeps underline on active page */
+    color: #28a745 !important;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+
+        .list-inline-item a {
+        position: relative;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        color: black;
+        transition: all 0.3s ease-in-out;
+        }
+
+        .list-inline-item a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 100%;
+        height: 2px;
+        background-color: #28a745;
+        transform: scaleX(0);
+        transition: transform 0.3s ease-in-out;
+        }
+
+        .list-inline-item a:hover::after {
+        transform: scaleX(1);
+        }     
+        .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #1ac04c; /* Change as per your theme */
+}
+
+.logo-container {
+    position: absolute;
+    right: 20px; /* Adjust the position */
+    top: 10px;
+}
+
+.logo {
+    width: 80px; /* Adjust size */
+    height: auto;
+}
+
+         
     </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark " style="background-color:#05380b;">
+    <nav class="navbar navbar-expand-lg navbar-dark " style="background-color:#0c4913;">
         <!-- <a class="navbar-brand" href="#">Navbar</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button> -->
+
+        <!--<a class="navbar-brand" href="/">
+            <img src="your-logo.png" alt="AgroShield Logo" class="logo">
+        </a>-->
         <div class="collapse navbar-collapse" id="navbarNavDropdown">
             <ul class="navbar-nav">
+                <img src="https://img.icons8.com/color/48/000000/plant-under-sun.png" alt="logo" />
                 <li class="navbar-brand active">
                     <a class="nav-link" href="/" style="color: white;">Home</a>
                 </li>
@@ -151,6 +241,9 @@
                 </li>
             </ul>
         </div>
+        <div class="logo-container">
+            <img src="https://media-hosting.imagekit.io//df7ef2f4670a429f/image-Photoroom.png?Expires=1837506599&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=Edsb17ZDPlcpTDi6IfP-X1fUp~dWeh10oWXNGpT-5WUD0KnnYFvhF~8Wo1fxdp4gqKMh6HHzZO2nBJBNvL21Vdt0Cp4HIHYwhp4cz6ddxEb43idjKjCLVawpLzJtrn38pgxwMFPUHLfLrvZu4XFXNmx4mhZvuIe1oXSzjVTR9UehtKUoXDo2yfmHp6dsdEx~7LHW5Yq8U97J54nHwaiwvts~FYR2lEFVxSl04WRFUUEmt9U6N-sywBQsbTYblPr856SGzF6-D-PoDXZEPrVL5puLXWivnx61kaGTcYjA7GMpbQ5fuH2WN~2E09Lxz8m-dUD-Q4qnbnRSw2L7jHN06g__" alt="AgroShield Logo" class="logo">
+        </div>
     </nav>
     {% block body %}
 
@@ -159,19 +252,19 @@
         <footer>
             <center>
             <div style="padding: 5;">
-                <a target="_blank" href='mailto:krsikx@gmail.com'><img src="https://image.flaticon.com/icons/png/512/281/281769.png" height="40" width="40"></a>&nbsp
-                <a target="_blank" href="https://www.instagram.com/krsikx_india/"><img src="https://image.flaticon.com/icons/png/512/174/174855.png" height="40" width="40"></a>&nbsp
-                <a target="_blank"href="https://www.linkedin.com/company/krsikx-india-llp/"><img src="https://image.flaticon.com/icons/png/512/174/174857.png" height="40" width="40"></a>&nbsp
+                <a target="_blank" href='mailto:sawandahare100@gmail.com'><img src="https://thumbs.dreamstime.com/b/%C3%ADcone-do-logotipo-de-email-gmail-e-mail-muito-bonito-cuidadosamente-projetado-225149202.jpg" height="40" width="50"></a>&nbsp
+                <a target="_blank" href="https://github.com/sawandahare/Plant-Disease-Detection/tree/my-new-branch"><img src="https://w7.pngwing.com/pngs/270/163/png-transparent-github-original-wordmark-logo-icon.png" height="40" width="50"></a>&nbsp
+                <a target="_blank"href="https://www.linkedin.com/in/sawan-dahare-6b1822251?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><img src=https://images.rawpixel.com/image_png_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdjk4Mi1kMS0xMC5wbmc.png"  height="40" width="50"></a>&nbsp
             </div>
             </center>
             <br>
             <ul class="list-inline">
                 <li class="list-inline-item"><a href="/">Home</a></li>
-                <li class="list-inline-item"><a target="_blank" href="https://www.krsikx.com/">Services</a></li>
-                <li class="list-inline-item"><a target="_blank" href="https://www.krsikx.com/copy-of-solutions">About</a></li>
+                <li class="list-inline-item"><a href="/ulink">Useful links</a></li>
+                <li class="list-inline-item"><a target="_blank" href="https://www.linkedin.com/in/sawan-dahare-6b1822251/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">About</a></li>
                 <li class="list-inline-item laptop"><a href="/index">AI Engine</a></li>
             </ul>
-            <p class="copyright">Created by Manthan Bhikadiya & Krishna Baldaniya</p>
+            <p class="copyright">Created by Sawan Dahare</p>
         </footer>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
@@ -193,6 +286,6 @@
 <!-- <script>
     if(screen.width <= 700){
         document.location = 'manthan2.html';
-    }
+    } 
 </script> -->
 </html>
